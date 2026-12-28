@@ -5,7 +5,10 @@ import { PlannerWizard } from "@/components/plan/PlannerWizard";
 import { Skeleton } from "@/components/ui/Feedback";
 import { T } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "Plan your trip" };
+export const metadata: Metadata = {
+  title: "Plan your trip",
+  alternates: { canonical: "/plan" },
+};
 
 export default function PlanPage() {
   return (

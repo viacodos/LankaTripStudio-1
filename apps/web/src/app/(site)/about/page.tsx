@@ -11,7 +11,10 @@ import { getActivities, getDestinations, getHotels } from "@/lib/travel";
 import { photo } from "@/lib/site";
 import { T, type TKey } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "About us" };
+export const metadata: Metadata = {
+  title: "About us",
+  alternates: { canonical: "/about" },
+};
 
 const STEPS: { icon: typeof Sparkles; title: TKey; text: TKey }[] = [
   { icon: Sparkles, title: "about.s1.t", text: "about.s1.x" },
