@@ -12,6 +12,13 @@ import { Suspense } from "react";
 export default function HomePage() {
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/images/opt/hero-bg-1280.webp"
+        imageSrcSet="/images/opt/hero-bg-640.webp 640w, /images/opt/hero-bg-1280.webp 1280w, /images/opt/hero-bg-1920.webp 1920w"
+        imageSizes="100vw"
+      />
       <Preloader />
       <Hero />
       <Steps />
