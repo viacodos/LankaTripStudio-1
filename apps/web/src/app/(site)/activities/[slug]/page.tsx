@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { getActivity, isSlug } from "@/lib/travel";
 import { photo } from "@/lib/travelShared";
 import { ActivityDetailView } from "@/components/travel/views/ActivityDetailView";
+import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,5 +31,24 @@ async function ActivityView({ params }: Props) {
   if (!isSlug(slug)) notFound();
   const item = await getActivity(slug);
   if (!item) notFound();
-  return <ActivityDetailView item={item} />;
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Activities", path: "/activities" },
+    { name: item.title, path: `/activities/${item.slug}` },
+  ]);
+  const activitySchema = {
+    "@context": "https://schema.org",
+    "@type": "TouristAttraction",
+    name: item.title,
+    description: (item.description[0] ?? item.summary).slice(0, 300),
+    url: absoluteUrl(`/activities/${item.slug}`),
+    ...(item.images[0] ? { image: absoluteUrl(photo(item.images[0], "lg")) } : {}),
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(activitySchema).replace(/</g, "\\u003c") }} />
+      <ActivityDetailView item={item} />
+    </>
+  );
 }
