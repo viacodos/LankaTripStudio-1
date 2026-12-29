@@ -10,10 +10,28 @@ import { ButtonLink } from "@/components/ui/Button";
 import { getActivities, getDestinations, getHotels } from "@/lib/travel";
 import { photo } from "@/lib/site";
 import { T, type TKey } from "@/lib/i18n";
+import { DEFAULT_OG_IMAGE, SITE_NAME, breadcrumbJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About us",
+  title: { absolute: "About Lanka Trip Studio | Sri Lanka Trip Planner" },
+  description:
+    "Learn how Lanka Trip Studio builds calm, well-paced Sri Lanka itineraries from real driving distances, verified local stays, and curated experiences.",
   alternates: { canonical: "/about" },
+  openGraph: {
+    title: "About Lanka Trip Studio | Sri Lanka Trip Planner",
+    description:
+      "Learn how Lanka Trip Studio builds calm, well-paced Sri Lanka itineraries from real driving distances and curated stays.",
+    url: "/about",
+    siteName: SITE_NAME,
+    type: "website",
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: "About Lanka Trip Studio" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Lanka Trip Studio | Sri Lanka Trip Planner",
+    description: "Learn how Lanka Trip Studio builds calm, well-paced Sri Lanka itineraries.",
+    images: [DEFAULT_OG_IMAGE],
+  },
 };
 
 const STEPS: { icon: typeof Sparkles; title: TKey; text: TKey }[] = [

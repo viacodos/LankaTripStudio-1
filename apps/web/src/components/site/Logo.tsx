@@ -17,7 +17,7 @@ export function Mark({ className }: { className?: string }) {
   return (
     <span className={cx("grid shrink-0 place-items-center overflow-hidden rounded-full bg-white ring-1 ring-black/5", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/logo-mark-96.png" srcSet="/images/logo-mark-96.png 1x, /images/logo-mark-192.png 2x" alt="" width={40} height={40} className="size-[86%] object-contain" />
+      <img src="/images/logo-mark-96.png" srcSet="/images/logo-mark-96.png 1x, /images/logo-mark-192.png 2x" alt="Lanka Trip Studio" width={40} height={40} className="size-[86%] object-contain" />
     </span>
   );
 }
