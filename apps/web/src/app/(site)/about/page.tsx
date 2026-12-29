@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   title: { absolute: "About Lanka Trip Studio | Sri Lanka Trip Planner" },
   description:
     "Learn how Lanka Trip Studio builds calm, well-paced Sri Lanka itineraries from real driving distances, verified local stays, and curated experiences.",
+  alternates: { canonical: "/about" },
   openGraph: {
     title: "About Lanka Trip Studio | Sri Lanka Trip Planner",
     description:

@@ -42,6 +42,7 @@ export const metadata: Metadata = {
   title: { default: "Sri Lanka Trip Planner | Custom Itineraries | Lanka Trip Studio", template: "%s | Lanka Trip Studio" },
   description:
     "Plan a calm, well-paced Sri Lanka trip around what you love: heritage, wildlife, beaches, tea country and food. Day-by-day routes, local agencies and places to book.",
+  robots: { index: true, follow: true },
   openGraph: {
     title: "Sri Lanka Trip Planner | Custom Itineraries | Lanka Trip Studio",
     description:

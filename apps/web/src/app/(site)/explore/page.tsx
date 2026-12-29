@@ -5,7 +5,11 @@ import { ExploreBrowser } from "@/components/pages/ExploreBrowser";
 import { Skeleton } from "@/components/ui/Feedback";
 import { T } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "Explore places" };
+export const metadata: Metadata = {
+  title: "Explore places",
+  alternates: { canonical: "/explore" },
+  robots: { index: false, follow: true },
+};
 
 export default function ExplorePage() {
   return (

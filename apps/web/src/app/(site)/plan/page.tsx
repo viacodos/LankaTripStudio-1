@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   title: { absolute: "Plan a Trip to Sri Lanka | Free Trip Planner | Lanka Trip Studio" },
   description:
     "Build a custom Sri Lanka itinerary in minutes. Pick your dates, pace and interests for a day-by-day route with real driving times and hand-picked stays.",
+  alternates: { canonical: "/plan" },
   openGraph: {
     title: "Plan a Trip to Sri Lanka | Free Trip Planner | Lanka Trip Studio",
     description:
