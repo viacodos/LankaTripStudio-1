@@ -4,6 +4,7 @@ export const SITE_URL = (
 ).replace(/\/+$/, "");
 
 export const DEFAULT_OG_IMAGE = "/images/opt/hero-sigiriya-1280.webp";
+
 export function absoluteUrl(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return `${SITE_URL}${normalized === "/" ? "" : normalized}`;
