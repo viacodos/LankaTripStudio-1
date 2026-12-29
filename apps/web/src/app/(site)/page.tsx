@@ -38,6 +38,13 @@ export default function HomePage() {
   const schema = organizationGraphJsonLd();
   return (
     <>
+      <link
+        rel="preload"
+        as="image"
+        href="/images/opt/hero-bg-1280.webp"
+        imageSrcSet="/images/opt/hero-bg-640.webp 640w, /images/opt/hero-bg-1280.webp 1280w, /images/opt/hero-bg-1920.webp 1920w"
+        imageSizes="100vw"
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
