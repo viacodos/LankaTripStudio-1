@@ -5,7 +5,11 @@ import { LegalPage, type LegalSection } from "@/components/site/LegalPage";
 import { ContactEmail } from "@/components/site/ContactEmail";
 import { T, TRich } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "Privacy" };
+export const metadata: Metadata = {
+  title: "Privacy",
+  alternates: { canonical: "/privacy" },
+  robots: { index: true, follow: true },
+};
 
 // Draft wording — to be reviewed by the owner (and a legal adviser) before launch.
 const SECTIONS: LegalSection[] = [

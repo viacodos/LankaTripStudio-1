@@ -56,7 +56,7 @@ export const en = {
   // Hero
   "hero.eyebrow": "Sri Lanka, at your own pace",
   "hero.script": "Discover",
-  "hero.title": "Sri Lanka",
+  "hero.title": "Sri Lanka trip planner",
   "hero.text": "Tea hills, ancient cities, wild parks and golden beaches — planned around what you love, at a pace that leaves room to breathe.",
   "hero.cta": "Plan my trip",
   "hero.cta2": "Explore places",

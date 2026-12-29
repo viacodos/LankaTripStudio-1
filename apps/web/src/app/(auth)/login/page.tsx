@@ -4,7 +4,7 @@ import { AuthShell } from "@/components/site/AuthShell";
 import { LoginForm } from "@/components/site/LoginForm";
 import { T } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = { title: "Sign in", robots: { index: false, follow: false } };
 
 export default function LoginPage() {
   return (
