@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import { getHotel, isSlug } from "@/lib/travel";
 import { photo, pickedBecause } from "@/lib/travelShared";
 import { HotelDetailView } from "@/components/travel/views/HotelDetailView";
+import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -30,5 +31,25 @@ async function HotelView({ params }: Props) {
   if (!isSlug(slug)) notFound();
   const hotel = await getHotel(slug);
   if (!hotel) notFound();
-  return <HotelDetailView hotel={hotel} />;
+  const where = hotel.destinations.map((d) => d.name).join(", ");
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Hotels", path: "/hotels" },
+    { name: hotel.name, path: `/hotels/${hotel.slug}` },
+  ]);
+  const hotelSchema = {
+    "@context": "https://schema.org",
+    "@type": "Hotel",
+    name: hotel.name,
+    description: (pickedBecause(hotel.whySelected) || hotel.description[0] || `${hotel.name} in ${where}, Sri Lanka.`).slice(0, 300),
+    url: absoluteUrl(`/hotels/${hotel.slug}`),
+    ...(hotel.images[0] ? { image: absoluteUrl(photo(hotel.images[0], "lg")) } : {}),
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelSchema).replace(/</g, "\\u003c") }} />
+      <HotelDetailView hotel={hotel} />
+    </>
+  );
 }

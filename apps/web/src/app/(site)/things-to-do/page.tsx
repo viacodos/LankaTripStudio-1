@@ -4,7 +4,10 @@ import { PageIntro } from "@/components/site/PageIntro";
 import { ThingsToDo } from "@/components/pages/ThingsToDo";
 import { Skeleton } from "@/components/ui/Feedback";
 
-export const metadata: Metadata = { title: "Things to do" };
+export const metadata: Metadata = {
+  title: "Things to do",
+  alternates: { canonical: "/things-to-do" },
+};
 
 export default function ThingsToDoPage() {
   return (

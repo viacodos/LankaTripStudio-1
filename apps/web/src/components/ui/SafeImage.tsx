@@ -7,11 +7,11 @@ import { cx } from "@/lib/cx";
  * A plain <img>. When there is no photo yet (or the link is broken) it shows a calm
  * teal-and-gold placeholder instead, so a missing photo never looks like an error.
  */
-export function SafeImage({ src, alt, className, ...rest }: ComponentProps<"img">) {
+export function SafeImage({ src, alt, className, loading = "lazy", decoding = "async", ...rest }: ComponentProps<"img">) {
   const [failed, setFailed] = useState<unknown>(null);
   if (!src || failed === src) return <ImagePlaceholder className={className} label={alt || undefined} />;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt={alt ?? ""} loading="lazy" decoding="async" onError={() => setFailed(src)} className={className} {...rest} />;
+  return <img src={src} alt={alt ?? ""} loading={loading} decoding={decoding} onError={() => setFailed(src)} className={className} {...rest} />;
 }
 
 export function ImagePlaceholder({ className, label }: { className?: string; label?: string }) {

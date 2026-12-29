@@ -7,7 +7,10 @@ import { Skeleton } from "@/components/ui/Feedback";
 import { T, type TKey } from "@/lib/i18n";
 import { ContactEmail, ContactPhoneRow } from "@/components/site/ContactEmail";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (

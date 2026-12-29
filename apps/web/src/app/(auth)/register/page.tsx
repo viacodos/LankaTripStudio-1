@@ -4,7 +4,7 @@ import { AuthShell } from "@/components/site/AuthShell";
 import { RegisterForm } from "@/components/site/RegisterForm";
 import { T } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "Create an account" };
+export const metadata: Metadata = { title: "Create an account", robots: { index: false, follow: false } };
 
 export default function RegisterPage() {
   return (

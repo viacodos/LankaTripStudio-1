@@ -6,6 +6,7 @@ import { getDestination, isSlug } from "@/lib/travel";
 import { photo } from "@/lib/travelShared";
 import { getCars } from "@/lib/cars";
 import { DestinationDetailView } from "@/components/travel/views/DestinationDetailView";
+import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -33,5 +34,24 @@ async function DestinationView({ params }: Props) {
   if (!isSlug(slug)) notFound();
   const [place, cars] = await Promise.all([getDestination(slug), getCars().catch(() => null)]);
   if (!place) notFound();
-  return <DestinationDetailView place={place} cars={cars} />;
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Destinations", path: "/destinations" },
+    { name: place.name, path: `/destinations/${place.slug}` },
+  ]);
+  const destinationSchema = {
+    "@context": "https://schema.org",
+    "@type": "TouristDestination",
+    name: `${place.name}, Sri Lanka`,
+    description: `${place.tagline}. ${place.story[0] ?? ""}`.slice(0, 300),
+    url: absoluteUrl(`/destinations/${place.slug}`),
+    ...(place.gallery[0] ? { image: absoluteUrl(photo(place.gallery[0], "lg")) } : {}),
+  };
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(destinationSchema).replace(/</g, "\\u003c") }} />
+      <DestinationDetailView place={place} cars={cars} />
+    </>
+  );
 }

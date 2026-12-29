@@ -6,7 +6,7 @@ import { isBooted } from "@/lib/boot";
 import { useT } from "@/lib/i18n";
 import { cx } from "@/lib/cx";
 
-const DURATION = 5000;
+const DURATION = 800;
 const PRELOAD = ["/images/opt/hero-traveller-1000.webp", "/images/opt/hero-ella-1280.webp", "/images/opt/hero-sigiriya-1280.webp"];
 const LETTERS = "LANKA TRIP".split("");
 /** Journey drawn over the island, north to south (coordinates match the 430 × 670 artwork). */
@@ -35,7 +35,7 @@ export function Preloader() {
   useEffect(() => {
     if (!visible) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const total = reduce ? 1200 : DURATION;
+    const total = reduce ? 300 : DURATION;
     document.documentElement.style.overflow = "hidden";
     PRELOAD.forEach((src) => { const image = new Image(); image.decoding = "async"; image.src = src; });
 
