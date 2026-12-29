@@ -5,6 +5,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import { BootMarker } from "@/components/site/BootMarker";
 import { Toaster } from "@/components/ui/Toast";
 import { getSiteConfig } from "@/lib/travel";
+import { SITE_URL } from "@/lib/seo";
 
 // Marks the page so scroll-reveal styles only apply when JavaScript is running.
 const REVEAL_READY = "document.documentElement.classList.add('js-reveal')";
@@ -37,9 +38,11 @@ async function SiteText({ children }: { children: React.ReactNode }) {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Lanka Trip Studio | Plan your Sri Lanka trip at your own pace", template: "%s | Lanka Trip Studio" },
   description:
     "Plan a calm, well-paced Sri Lanka trip around what you love: heritage, wildlife, beaches, tea country and food. Day-by-day routes, local agencies and places to book.",
+  robots: { index: true, follow: true },
   icons: { icon: "/images/logo.jpeg", apple: "/images/logo.jpeg" },
 };
 

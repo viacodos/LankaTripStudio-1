@@ -1,4 +1,9 @@
+import type { Metadata } from "next";
 import { Preloader } from "@/components/site/Preloader";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 import { Hero } from "@/components/home/Hero";
 import { Steps } from "@/components/home/Steps";
 import { Destinations } from "@/components/home/Destinations";

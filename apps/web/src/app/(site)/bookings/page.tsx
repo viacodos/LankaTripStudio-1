@@ -3,7 +3,7 @@ import { PageIntro } from "@/components/site/PageIntro";
 import { Bookings } from "@/components/pages/Bookings";
 import { T } from "@/lib/i18n";
 
-export const metadata: Metadata = { title: "Bookings" };
+export const metadata: Metadata = { title: "Bookings", robots: { index: false, follow: false } };
 
 export default function BookingsPage() {
   return (
